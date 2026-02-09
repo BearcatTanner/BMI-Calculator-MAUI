@@ -4,13 +4,13 @@
              x:Class="BMI_Calculator_MAUI.BMICalcPage"
              Title="BMICalcPage">
     <Grid 
-    RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+    RowDefinitions="40,Auto,Auto,Auto,Auto"
     ColumnDefinitions="*,*"
     
-    RowSpacing="30"
+    RowSpacing="15"
     ColumnSpacing="20"
-    BackgroundColor="FloralWhite"
-        Padding="20"
+    BackgroundColor="White"
+        Margin="20"
     >
 
         <Label Text="BMI Calculator" 
@@ -18,15 +18,16 @@
            Grid.Column="0" 
            Grid.ColumnSpan="2"
            FontSize="Large"
+           MaximumHeightRequest="40"
            TextColor="Black"/>
 
         <Frame Grid.Row="1" 
            Grid.Column="0"
-           Padding="20"
+           
            CornerRadius="15"
            HasShadow="True"
-           BackgroundColor="FloralWhite"
-           BorderColor="#0a0e29"
+           BackgroundColor="White"
+           BorderColor="#fdfdfd"
            x:Name="FrameMale">
             <VerticalStackLayout Spacing="10">
                 <Image Source="male.png" MaximumHeightRequest="100"/>
@@ -43,10 +44,9 @@
 
         <Frame Grid.Row="1" 
            Grid.Column="1"
-           Padding="20"
            CornerRadius="15"
            HasShadow="True"
-           BackgroundColor="FloralWhite"
+           BackgroundColor="white"
            BorderColor="#fdfdfd"
            x:Name="FrameFemale">
             <VerticalStackLayout Spacing="10">
@@ -63,35 +63,24 @@
             </Frame.GestureRecognizers>
         </Frame>
 
-        <!--<Button Text="Your Choice" 
-            FontSize="Medium"
-            Padding="20"
-            FontAttributes="Bold"
-            VerticalOptions="Center"
-            CornerRadius="15"
-            BackgroundColor="#023E8A"
-            Grid.Row="2" 
-            Grid.Column="0" 
-            Grid.ColumnSpan="2"
-            x:Name="BtnTap"
-            Clicked="BtnTap_Clicked"/>-->
         <Frame
             Grid.Row="2"
             Grid.Column="0"
             Grid.ColumnSpan="2"
-            Padding="20"
             CornerRadius="15"
             HasShadow="True"
-            BackgroundColor="FloralWhite"
+            BackgroundColor="White"
             BorderColor="#0a0e29">
             <VerticalStackLayout>
-                <Label Text="Height (inch)" TextColor="Black" HorizontalOptions="Center" FontSize="Body"/>
-                <Slider ThumbColor="DarkRed"
-                        BackgroundColor="DarkRed" 
+                <Label Text="Height (inches)" TextColor="Black" HorizontalOptions="Center" FontSize="Body"/>
+                <Slider ThumbColor="#E30B5C"
+                        MaximumTrackColor="#E30B5C"
+                        MinimumTrackColor="#F53C7D"
+                         
                  x:Name="SliderHeight"
                  Minimum="0"
-                 Maximum="250"
-                 Value="100"
+                 Maximum="100"
+                 Value="50"
                         />
                 <Label HorizontalOptions="Center" 
                     FontSize="Medium"
@@ -108,30 +97,38 @@
             Grid.Row="3"
             Grid.Column="0"
             Grid.ColumnSpan="2"
-            Padding="20"
             CornerRadius="15"
             HasShadow="True"
-            BackgroundColor="FloralWhite"
+            BackgroundColor="White"
             BorderColor="#0a0e29"
             >
             <VerticalStackLayout>
-                <Label Text="Width (inch)" TextColor="Black" HorizontalOptions="Center" FontSize="Body" />
-                <Slider ThumbColor="DarkRed"
-                        BackgroundColor="DarkRed" 
-                    x:Name="SliderWidth"
+                <Label Text="Weight (lbs)" TextColor="Black" HorizontalOptions="Center" FontSize="Body" />
+                <Slider ThumbColor="#E30B5C"
+                        MaximumTrackColor="#E30B5C"
+                        MinimumTrackColor="#F53C7D"
+                    x:Name="SliderWeight"
                     Minimum="0"
-                    Maximum="250"
-                    Value="100"
+                    Maximum="300"
+                    Value="90"
                         />
                 <Label HorizontalOptions="Center" 
                     FontSize="Medium"
                     FontAttributes="Bold"
-                    Text="{Binding Source={x:Reference SliderWidth}, Path=Value, 
+                    Text="{Binding Source={x:Reference SliderWeight}, Path=Value, 
                          StringFormat='{0:F0}'}"
                        TextColor="Black"
-                    x:Name="LblWidth"/>
+                    x:Name="LblWeight"/>
             </VerticalStackLayout>
-        </Frame>    
-
+        </Frame>
+        <Button Text="Calculate your BMI"
+                FontSize="Medium"
+                TextColor="White"
+                BackgroundColor ="DarkGray"
+                x:Name="CalculateBMI"
+                Grid.Row="4"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Clicked="CalculateBMI_Clicked"/>
     </Grid>
 </ContentPage>
